@@ -585,6 +585,9 @@ fn log_object(label: &str, obj: usize) {
 }
 
 pub fn tick(module: &Module) {
+    #[cfg(feature = "measure")]
+    measure_tick(module);
+
     // Heartbeat counts describe this tick, not an old scan or stale cache.
     CAMERA_N.store(0, Ordering::Relaxed);
     if !ensure_globals(module) {
@@ -597,6 +600,8 @@ pub fn tick(module: &Module) {
         FUNC_DITHER.store(0, Ordering::Relaxed);
         return;
     };
+    #[cfg(feature = "measure")]
+    measure_observe_world(module, world);
     let pool = gnames();
     if CUR_MANAGER.swap(mgr, Ordering::Relaxed) != mgr {
         log_object("manager", mgr);
@@ -647,3 +652,6 @@ pub fn cameras() -> u64 {
 pub fn func_ok() -> bool {
     FUNC_DITHER.load(Ordering::Relaxed) != 0
 }
+
+#[cfg(feature = "measure")]
+include!("extra.rs");
