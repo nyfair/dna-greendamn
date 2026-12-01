@@ -24,7 +24,7 @@ const OFF_MANAGER_PENDING_TARGET: usize = 0x16B0;
 const OFF_ACTOR_ROOT: usize = 0x168;
 const OFF_SCENE_CHILDREN: usize = 0xD8;
 // ABP_PlayerCharacter_C::CharCameraComponent (CppSDK/SDK/BP_PlayerCharacter_classes.hpp)
-const OFF_PAWN_CAMERA: usize = 0x3108;
+const OFF_PAWN_CAMERA: usize = 0x31D8;
 // TArray<UPlayer*>: Data @ +0x00, Num @ +0x08
 const OFF_TARRAY_NUM: usize = 0x08;
 // Offsets::ProcessEventIdx
